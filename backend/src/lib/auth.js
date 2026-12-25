@@ -25,3 +25,11 @@ export async function authRequired(req, res, next) {
   req.userId = rows[0].user_id; // every later query uses THIS id, never one sent by the client
   next();
 }
+// For public pages: no token is fine, but a wrong token is still rejected
+export async function authOptional(req, res, next) {
+  if (!req.headers.authorization) {
+    req.userId = null;
+    return next();
+  }
+  return authRequired(req, res, next);
+}

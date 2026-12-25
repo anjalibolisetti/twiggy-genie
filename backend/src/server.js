@@ -4,6 +4,7 @@ import cors from 'cors';
 import { ZodError } from 'zod';
 import { pool } from './db.js';
 import authRoutes from './routes/auth.js';
+import restaurantRoutes from './routes/restaurants.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/health', async (req, res) => {
 });
 
 app.use('/api', authRoutes);
+app.use('/api', restaurantRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'not_found' }));
 
