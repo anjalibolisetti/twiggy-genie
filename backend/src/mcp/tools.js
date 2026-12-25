@@ -156,7 +156,7 @@ export function buildMcpServer() {
           city: args.city, diet: args.diet, exclude_allergens: args.exclude_allergens,
         });
         const { query, ...filters } = args;
-        return searchRestaurants(c, { ...filters, q: query });
+                return searchRestaurants(c, { ...filters, q: query, limit: filters.limit ?? 5 });
       }),
   );
 

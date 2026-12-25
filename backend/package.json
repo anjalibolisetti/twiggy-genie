@@ -10,7 +10,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "seed": "node scripts/seed.js",
     "dev": "node --watch src/server.js",
-    "mcp:test": "node scripts/mcp-smoke.js"
+    "mcp:test": "node scripts/mcp-smoke.js",
+    "chat:test": "node scripts/chat-test.js"
   },
   "keywords": [],
   "author": "",

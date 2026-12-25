@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.js';
 import restaurantRoutes from './routes/restaurants.js';
 import cartRoutes from './routes/cart.js';
 import orderRoutes from './routes/orders.js';
+import chatRoutes from './routes/chat.js';
 import { mcpAuth, mcpEndpoint } from './mcp/index.js';
 
 const app = express();
@@ -23,6 +24,7 @@ app.use('/api', authRoutes);
 app.use('/api', restaurantRoutes);
 app.use('/api', cartRoutes);
 app.use('/api', orderRoutes);
+app.use('/api', chatRoutes);
 app.all('/mcp', mcpAuth, mcpEndpoint);
 
 app.use((req, res) => res.status(404).json({ error: 'not_found' }));
