@@ -3,6 +3,7 @@ import { api, streamChat } from './api.js';
 import { RichText, StepList, Recommendations } from './ChatParts.jsx';
 import { CartPanel, OrdersPanel } from './SidePanels.jsx';
 import Profile from './Profile.jsx';
+import OrderSuccessModal from './OrderSuccessModal.jsx';
 import { DIET_LABEL } from './constants.js';
 
 const SUGGESTIONS = [
@@ -42,6 +43,8 @@ export default function Genie({ user, setUser, onLogout }) {
   const [awaitingConfirm, setAwaitingConfirm] = useState(false);
   const [notice, setNotice] = useState('');
   const [showProfile, setShowProfile] = useState(false);
+  const [successOrder, setSuccessOrder] = useState(null);
+  const [highlightedOrderId, setHighlightedOrderId] = useState(null);
   const bottom = useRef(null);
 
   // Load saved conversation, cart and orders
@@ -106,7 +109,11 @@ export default function Genie({ user, setUser, onLogout }) {
             return { ...x, steps };
           });
           if (d.ok && d.name === 'preview_order') setAwaitingConfirm(true);
-          if (d.ok && (d.name === 'place_order' || d.name === 'add_to_cart')) setAwaitingConfirm(false);
+          if (d.ok && d.name === 'place_order') {
+            setAwaitingConfirm(false);
+            setSuccessOrder(d.data);
+          }
+          if (d.ok && d.name === 'add_to_cart') setAwaitingConfirm(false);
         } else if (event === 'cart') setCart(d);
         else if (event === 'order') upsertOrder(d);
         else if (event === 'error') patch((x) => ({ ...x, text: `${x.text}${x.text ? '\n\n' : ''}⚠️ ${d.message}` }));
@@ -216,11 +223,12 @@ export default function Genie({ user, setUser, onLogout }) {
         <aside className="side">
           {notice && <div className="error-box" onClick={() => setNotice('')}>{notice}</div>}
           <CartPanel cart={cart} onQty={changeQty} onClear={clearCart} />
-          <OrdersPanel orders={orders} onCancel={cancelOrder} />
+          <OrdersPanel orders={orders} onCancel={cancelOrder} highlightedOrderId={highlightedOrderId} />
         </aside>
       </main>
 
       {showProfile && <Profile user={user} onSaved={setUser} onClose={() => setShowProfile(false)} />}
+      {successOrder && <OrderSuccessModal order={successOrder} onClose={() => setSuccessOrder(null)} onTrack={(orderId) => { setHighlightedOrderId(orderId); setSuccessOrder(null); }} />}
     </div>
   );
 }

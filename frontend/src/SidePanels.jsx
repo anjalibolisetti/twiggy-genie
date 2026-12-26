@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 const STATUS_LABEL = {
   PLACED: 'Placed', ACCEPTED: 'Accepted', PREPARING: 'Preparing',
   OUT_FOR_DELIVERY: 'Out for delivery', DELIVERED: 'Delivered', CANCELLED: 'Cancelled',
@@ -38,15 +40,25 @@ export function CartPanel({ cart, onQty, onClear }) {
   );
 }
 
-export function OrdersPanel({ orders, onCancel }) {
+export function OrdersPanel({ orders, onCancel, highlightedOrderId = null }) {
+  const panel = useRef(null);
+  useEffect(() => {
+    if (highlightedOrderId == null) return;
+    const orderElement = panel.current?.querySelector(`[data-order-id="${highlightedOrderId}"]`);
+    orderElement?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [highlightedOrderId, orders]);
+
   return (
-    <section className="card side-card orders-card">
+    <section className="card side-card orders-card" ref={panel}>
       <div className="card-head"><div><span className="side-eyebrow">GOOD THINGS ON THE WAY</span><h3>Your orders</h3></div></div>
       {orders.length === 0 && <div className="empty-orders"><span aria-hidden="true">↗</span><p>Your order updates will show up here.</p></div>}
       {orders.map((o) => {
         const current = ORDER_STEPS.indexOf(o.status);
         return (
-          <div className="order" key={o.order_id}>
+          <div className={`order${o.order_id === highlightedOrderId ? ' highlighted' : ''}`} data-order-id={o.order_id} key={o.order_id}>
             <div className="order-head">
               <div><strong className="order-restaurant">{o.restaurant.name}</strong><span className="order-number">Order #{o.order_id}</span></div>
               <span className={`pill ${o.status}`}>{STATUS_LABEL[o.status] ?? o.status}</span>
