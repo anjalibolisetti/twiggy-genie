@@ -19,6 +19,15 @@ app.get('/health', async (req, res) => {
   await pool.query('SELECT 1');
   res.json({ status: 'ok' });
 });
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Twiggy Genie API',
+    status: 'running',
+    health: '/health',
+    mcp_endpoint: '/mcp (Streamable HTTP, bearer token)',
+    eval_token: 'POST /api/eval/token',
+  });
+});
 
 app.use('/api', authRoutes);
 app.use('/api', restaurantRoutes);
