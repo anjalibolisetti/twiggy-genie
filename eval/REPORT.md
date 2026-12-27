@@ -1,7 +1,7 @@
 # Evaluation report
 
-- Run date: 2026-12-26T13:58:52.382Z
-- Target: http://localhost:4000
+- Run date: 2026-12-27T11:34:40.803Z
+- Target: https://twiggy-genie-musn.onrender.com
 - Model: not specified
 - Intents run: 40 of 40 (dataset: backend/data/intents.json)
 
